@@ -1,0 +1,112 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package tasktodolistmanager;
+
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
+import javax.swing.UIManager;
+
+public class TaskTodoListManager {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> tasks = new ArrayList<>();
+        ArrayList<String> status = new ArrayList<>();
+        
+        UIManager.put("OptionPane.background", new java.awt.Color(210, 180, 140));
+        UIManager.put("Panel.background", new java.awt.Color(210, 180, 140));
+        UIManager.put("Button.background", new java.awt.Color(139, 69, 19));
+        
+
+        while (true) {
+
+            String choice = JOptionPane.showInputDialog(
+                    "TO-DO LIST MANAGER\n\n" +
+                    "1. Add Task\n" +
+                    "2. View Tasks\n" +
+                    "3. Mark Task Completed\n" +
+                    "4. Delete Task\n" +
+                    "5. Show Summary\n" +
+                    "6. Exit");
+
+            switch (choice) {
+
+                case "1":
+                    String task = JOptionPane.showInputDialog("Enter Task:");
+
+                    if (task != null && !task.isEmpty()) {
+                        tasks.add(task);
+                        status.add("Pending");
+                    }
+                    break;
+
+                case "2":
+                    String list = "";
+
+                    for (int i = 0; i < tasks.size(); i++) {
+                        list += (i + 1) + ". " + tasks.get(i)
+                                + " - " + status.get(i) + "\n";
+                    }
+
+                    JOptionPane.showMessageDialog(null,
+                            list.isEmpty() ? "No Tasks Found" : list);
+                    break;
+
+                case "3":
+                    String completeNum =
+                            JOptionPane.showInputDialog("Enter Task Number:");
+
+                    int completeIndex =
+                            Integer.parseInt(completeNum) - 1;
+
+                    if (completeIndex >= 0 &&
+                            completeIndex < tasks.size()) {
+
+                        status.set(completeIndex, "Completed");
+                    }
+                    break;
+
+                case "4":
+                    String deleteNum =
+                            JOptionPane.showInputDialog("Enter Task Number:");
+
+                    int deleteIndex =
+                            Integer.parseInt(deleteNum) - 1;
+
+                    if (deleteIndex >= 0 &&
+                            deleteIndex < tasks.size()) {
+
+                        tasks.remove(deleteIndex);
+                        status.remove(deleteIndex);
+                    }
+                    break;
+
+                case "5":
+                    int pending = 0;
+                    int completed = 0;
+
+                    for (String s : status) {
+                        if (s.equals("Completed")) {
+                            completed++;
+                        } else {
+                            pending++;
+                        }
+                    }
+
+                    JOptionPane.showMessageDialog(null,
+                            "Pending: " + pending +
+                            "\nCompleted: " + completed);
+                    break;
+
+                case "6":
+                    System.exit(0);
+
+                default:
+                    JOptionPane.showMessageDialog(null,
+                            "Invalid Choice");
+            }
+        }
+    }
+}
