@@ -1,6 +1,7 @@
 import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import javax.swing.UIManager;
+import java.awt.*;
 
 public class TaskTodoListManager {
 
@@ -11,7 +12,10 @@ public class TaskTodoListManager {
         
         UIManager.put("OptionPane.background", new java.awt.Color(210, 180, 140));
         UIManager.put("Panel.background", new java.awt.Color(210, 180, 140));
+        UIManager.put("OptionPane.messsageFont", new Font("Dialog", Font.BOLD, 20));
         UIManager.put("Button.background", new java.awt.Color(139, 69, 19));
+        UIManager.put("OptionPane.minimumsize", new Dimension(700, 500));
+        UIManager.put("TextField.font", new Font("Tahoma", Font.PLAIN, 15));
         
 
         while (true) {
@@ -28,11 +32,18 @@ public class TaskTodoListManager {
             switch (choice) {
 
                 case "1":
-                    String task = JOptionPane.showInputDialog("Enter Task:");
+                    String task = JOptionPane.showInputDialog("Enter Task Title:");
+                    
+                    String priority = JOptionPane.showInputDialog(
+                            "Enter Priority (Very important, Important, Less Important):");
 
-                    if (task != null && !task.isEmpty()) {
-                        tasks.add(task);
+                    if (task != null && priority != null && !task.isEmpty() 
+                            && !priority.isEmpty()) {
+                        tasks.add(task + " | Priority: " + priority);
                         status.add("Pending");
+                        
+                        JOptionPane.showMessageDialog(null,
+                                "Task Added!");
                     }
                     break;
 
